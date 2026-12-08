@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 782, parts (i) and (ii) (negative answers), from L. Alpöge's uniform Bombieri-Lang statement"
-  description: "A Lean 4 proof that the statement released by L. Alpöge on 7 December 2026 (UniformBombieriLang.Statement, a uniform form of the Bombieri-Lang conjecture announced without proof; only its Count part is used: a uniform bound for the points with coordinates in a field of bounded degree on a variety all of whose subvarieties are of general type) implies negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-progressions of diameter C of every length; (ii) the squares do not contain Hilbert cubes with nonzero generators of every dimension. Both parts reduce to a uniform bound on the integers x for which x + s_j is a square for four distinct shifts s_j, that is, on rational points of the curve {y_j² = x + s_j}; the Lean proof checks the general-type condition for this curve and applies the uniform bound. For part (ii) this is the observation of Cilleruelo and Granville (2007). Part (i) already has an unconditional negative answer (K. Kitamura, 2026), which this proof does not use. The results are conditional on the released statement."
+  name: "Erdős Problem 782, parts (i) and (ii) (negative answers), from a uniform bound for points on curves of genus 5"
+  description: "A Lean 4 proof that a uniform bound for the integral points of the genus-5 curves y_j² = x + s_j (j = 1, …, 4, for distinct integers s_j) implies negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-progressions of diameter C of every length; (ii) the squares do not contain Hilbert cubes with nonzero generators of every dimension. The bound follows from the Bombieri-Lang conjecture by Caporaso, Harris and Mazur (1997); for part (ii) this is the observation of Cilleruelo and Granville (2007). Part (i) already has an unconditional negative answer (K. Kitamura, 2026), which this proof does not use. The results are conditional on the bound."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -15,14 +15,6 @@ classification:
     - "11B25"
     - "11G30"
 sources:
-  - title: "Lean statements of announced results (statements_only release), file UniformBombieriLang.lean"
-    authors:
-      - "Levent Alpöge"
-    type: "Lean statement file"
-    id: "https://alpo.ge/statements_only.tar.gz"
-    location: "UniformBombieriLang.lean, SHA-256 67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4, released 7 December 2026"
-    relationship: "other"
-    note: "The hypothesis of every compared theorem; copied byte for byte into Challenge.lean (module header added, the unproved closing declaration `statement` omitted). Only its `Count` part is used. The proofs of the announced results have not been released."
   - title: "Lattice points on circles, squares in arithmetic progressions and sumsets of squares"
     authors:
       - "J. Cilleruelo"
@@ -48,6 +40,13 @@ sources:
     id: "J. Amer. Math. Soc. 10 (1997), 1-35"
     relationship: "background"
     note: "Under the Bombieri-Lang conjecture, the number of rational points on a curve of genus g at least 2 is bounded in terms of g and the field alone."
+  - title: "Announced uniform Bombieri-Lang statement (statements_only release, 7 December 2026)"
+    authors:
+      - "Levent Alpöge"
+    type: "announcement"
+    id: "https://alpo.ge/statements_only.tar.gz"
+    relationship: "background"
+    note: "Announced without proof; if proved, it implies the hypothesis of the compared theorems. No part of the release is in this snapshot."
   - title: "Erdős Problem 782"
     authors:
       - "Thomas F. Bloom"
@@ -63,15 +62,15 @@ related_formalizations:
     relationship: "independent"
     note: "K. Kitamura, Lean 4 (20 November 2026): the negation of part (i), unconditional. The Lean here was written without its code."
 status:
-  scope: "The negations of formal-conjectures erdos_782.parts.i and erdos_782.parts.ii, conditional on UniformBombieriLang.Statement. The released statement files in Alpoge/ end with `theorem statement : Statement := sorry` (their proofs are not released); the compared theorems do not use them, and no other sorry occurs."
-  sorry_count: 1
+  scope: "The negations of formal-conjectures erdos_782.parts.i and erdos_782.parts.ii, conditional on the uniform bound stated in Challenge.lean."
+  sorry_count: 0
   sorry_in_definitions: 0
   axioms:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "Erdos782.not_erdos_782.parts.i_of_statement"
+    - declaration: "Erdos782.not_erdos_782.parts.i_of_uniformShiftedSquares4"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -79,7 +78,7 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator.json"
-    - declaration: "Erdos782.not_erdos_782.parts.ii_of_statement"
+    - declaration: "Erdos782.not_erdos_782.parts.ii_of_uniformShiftedSquares4"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -96,7 +95,7 @@ automation:
       tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
   notes: "No human mathematician has yet checked the proofs."
 fidelity:
-  divergences: "None in the conclusions: they are the negations of the formal-conjectures statements, which are copied verbatim. The hypothesis is L. Alpöge's uniform Bombieri-Lang statement."
+  divergences: "None in the conclusions: they are the negations of the formal-conjectures statements, which are copied verbatim. The hypothesis is a uniform bound that follows from the Bombieri-Lang conjecture by Caporaso-Harris-Mazur; it is not itself a named conjecture."
 review:
   status: "agent-reviewed"
   notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."

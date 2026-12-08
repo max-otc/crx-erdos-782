@@ -5,15 +5,10 @@ public import AbcCond
 /-!
 # Proofs of the theorems of `Challenge.lean`
 
-Each theorem is proved from the development in `AbcCond`; `UniformBombieriLang.Statement` comes from `Alpoge`, the
-released file with the module header.
+Each theorem is proved from the development in `AbcCond`.
 -/
 
 @[expose] public section
-
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option maxSynthPendingDepth 3
 
 
 namespace Erdos782
@@ -35,20 +30,22 @@ def hilbertCube {d : ℕ} (a₀ : ℤ) (b : Fin d → ℤ) : Set ℤ :=
 /-- Part (i) of Erdős Problem 782 has a negative answer: for no $C > 0$ do the squares contain
 quasi-progressions of diameter $C$ of every length.
 
-The conclusion is the negation of formal-conjectures `Erdos782.erdos_782.parts.i`, whose statement is copied verbatim; the hypothesis is
-`UniformBombieriLang.Statement`. -/
-theorem not_erdos_782.parts.i_of_statement (h : UniformBombieriLang.Statement) :
+The conclusion is the negation of formal-conjectures `Erdos782.erdos_782.parts.i`, whose statement is copied verbatim; the hypothesis is described in the module documentation. -/
+theorem not_erdos_782.parts.i_of_uniformShiftedSquares4
+    (hu : ∃ B : ℕ, ∀ s : Fin 4 → ℤ, Function.Injective s →
+      ∀ X : Finset ℤ, (∀ x ∈ X, ∀ j, IsSquare (x + s j)) → X.card ≤ B) :
     ¬ ∃ C : ℕ, 0 < C ∧ ∀ k : ℕ, ContainsQuasiProgression {n : ℕ | IsSquare n} C k :=
-  (AbcCond.Erdos782UBL.erdos_782_of_uniformBombieriLang h).1
+  (AbcCond.Erdos782.erdos_782_of_uniform hu).1
 
 /-- Part (ii) of Erdős Problem 782 has a negative answer: the squares do not contain Hilbert cubes
 with nonzero generators of every dimension.
 
-The conclusion is the negation of formal-conjectures `Erdos782.erdos_782.parts.ii`, whose statement is copied verbatim; the hypothesis is
-`UniformBombieriLang.Statement`. -/
-theorem not_erdos_782.parts.ii_of_statement (h : UniformBombieriLang.Statement) :
+The conclusion is the negation of formal-conjectures `Erdos782.erdos_782.parts.ii`, whose statement is copied verbatim; the hypothesis is described in the module documentation. -/
+theorem not_erdos_782.parts.ii_of_uniformShiftedSquares4
+    (hu : ∃ B : ℕ, ∀ s : Fin 4 → ℤ, Function.Injective s →
+      ∀ X : Finset ℤ, (∀ x ∈ X, ∀ j, IsSquare (x + s j)) → X.card ≤ B) :
     ¬ ∀ d : ℕ, ∃ (a : ℤ) (b : Fin d → ℤ),
       (∀ i, b i ≠ 0) ∧ hilbertCube a b ⊆ {n : ℤ | IsSquare n} :=
-  (AbcCond.Erdos782UBL.erdos_782_of_uniformBombieriLang h).2
+  (AbcCond.Erdos782.erdos_782_of_uniform hu).2
 
 end Erdos782

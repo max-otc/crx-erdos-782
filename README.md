@@ -1,23 +1,13 @@
-# Erdős Problem #782 (i) and (ii) from L. Alpöge's uniform Bombieri–Lang statement
+# Erdős Problem #782 (i) and (ii) (negative answers) from a uniform bound for points on curves of genus 5: Palomar snapshot
 
-**Credit.** Part (i) already has an unconditional negative answer with a Lean proof: K. Kitamura, `KitaKen1/erdos782-square-quasiprogressions` (20 November 2026). For part (ii), Cilleruelo and Granville (2007) observed that uniform bounds for rational points on curves, which Caporaso, Harris and Mazur derive from the Bombieri–Lang conjecture, give a negative answer. This repository follows their route with four shifts and adds a Lean 4 proof of the negative answer to both parts from Alpöge's statement.
+This branch is the snapshot submitted to the Palomar registry. The `main` branch holds the full release.
 
-**Statements.** Parts (i) and (ii) of Erdős Problem #782, copied verbatim from formal-conjectures (`ErdosProblems/782.lean`) as `FC_parts_i` and `FC_parts_ii` (`AbcCond/Erdos782.lean`). The Lean proves `¬ FC_parts_i ∧ ¬ FC_parts_ii`.
+**Result.** `Challenge.lean` states, and `Solution.lean` proves, that a uniform bound for the integral points of the curves y_j² = x + s_j (j = 1, …, 4; distinct integers s_j) implies the negations of parts (i) and (ii) of Erdős Problem 782 in their formal-conjectures form (`Erdos782.erdos_782.parts.i`, `Erdos782.erdos_782.parts.ii`, commit 599cfdf). Axioms: propext, Classical.choice, Quot.sound.
 
-**Hypothesis.** `UniformBombieriLang.Statement`, released by L. Alpöge on 7 December 2026 (`Alpoge/`, copied byte for byte; its proof is not yet released). Only its `Count` part is used.
-
-**Method.** Both parts reduce to a uniform bound on the integers `x` for which every `x + s_j` is a square, with four distinct shifts `s_j`. These `x` give rational points on `{y_j² = x + s_j}` in `ℂ⁵`. `AbcCond/FourSquaresUBL.lean` checks the *general type* condition of `Count` directly. The derivation `d/dy₀` extends from `ℂ(y₀)` to the function field, and the forms `1/(y₁y₂y₃)` and `y₀/(y₁y₂y₃)` are regular at every valuation ring that contains `ℂ`. No genus is computed. The count is at most `ack 23 6`.
-
-**Theorems** (namespace `AbcCond.Erdos782UBL`):
-
-| Theorem | Statement | Axioms |
-|---|---|---|
-| `uniformShiftedSquares4_of_uniformBombieriLang` | `UniformBombieriLang.Statement → UniformShiftedSquares4` | propext, Classical.choice, Quot.sound |
-| `erdos_782_of_uniformBombieriLang` | `UniformBombieriLang.Statement → ¬ FC_parts_i ∧ ¬ FC_parts_ii` | propext, Classical.choice, Quot.sound |
-| `erdos_782` | the same from Alpöge's statement | also `sorryAx` until his proof is released |
+**Proof.** Both parts reduce to the bound with four distinct shifts. The bound follows from the Bombieri–Lang conjecture by Caporaso, Harris and Mazur (J. Amer. Math. Soc. 10 (1997)); for part (ii) this is the observation of Cilleruelo and Granville (2007). Part (i) already has an unconditional negative answer: K. Kitamura, `KitaKen1/erdos782-square-quasiprogressions` (November 2026), which this proof does not use.
 
 **Build.** Lean v4.37.0-rc1, Mathlib `31ce06ea`: `lake exe cache get && lake build`.
 
-**License.** Apache-2.0 for `AbcCond/`. The files in `Alpoge/` belong to their author (`Alpoge/SOURCE.md`).
+**License.** Apache-2.0 for the whole snapshot (`LICENSE`). Definitions and statements copied from formal-conjectures (Google DeepMind) are under its Apache-2.0 licence, as noted in each file.
 
 Max Guillabert (CRX), 8 December 2026.

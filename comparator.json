@@ -2,8 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos782.not_erdos_782.parts.i_of_statement",
-    "Erdos782.not_erdos_782.parts.ii_of_statement"
+    "Erdos782.not_erdos_782.parts.i_of_uniformShiftedSquares4",
+    "Erdos782.not_erdos_782.parts.ii_of_uniformShiftedSquares4"
   ],
   "permitted_axioms": [
     "propext",
