@@ -22,7 +22,7 @@ sources:
     id: "https://alpo.ge/statements_only.tar.gz"
     location: "UniformBombieriLang.lean, SHA-256 67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4, released 7 December 2026"
     relationship: "other"
-    note: "The hypothesis of every compared theorem; copied byte for byte into Challenge.lean (module header added, the unproved closing declaration `statement` omitted). Only its `Count` part is used. The proofs of the announced results have not been released."
+    note: "The hypothesis of every compared theorem; Challenge.lean imports it from Alpoge/UniformBombieriLang.lean, which fetch-alpoge.sh downloads and checks against its SHA-256; this repository does not contain the file. Only its `Count` part is used. The proofs of the announced results have not been released."
   - title: "Lattice points on circles, squares in arithmetic progressions and sumsets of squares"
     authors:
       - "J. Cilleruelo"
