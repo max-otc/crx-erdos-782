@@ -1,5 +1,5 @@
 name = "AbcCond"
-defaultTargets = ["AbcCond"]
+defaultTargets = ["AbcCond", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,9 @@ name = "AbcCond"
 
 [[lean_lib]]
 name = "Alpoge"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

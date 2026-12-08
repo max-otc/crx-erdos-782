@@ -1,5 +1,9 @@
-import Mathlib
-import Alpoge.UniformBombieriLang
+module
+
+public import Mathlib
+public import Alpoge.UniformBombieriLang
+
+@[expose] public section
 
 /-!
 # Four square conditions: a uniform count from the uniform Bombieri–Lang statement
