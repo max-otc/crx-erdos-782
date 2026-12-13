@@ -1,6 +1,6 @@
 # Erdős Problem #782 (i) and (ii): negative answers
 
-Lean 4 proof of negative answers to both parts of Erdős Problem #782, with no hypothesis. `Erdos782.not_erdos_782_i` and `Erdos782.not_erdos_782_ii` are the negations of formal-conjectures `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii` (commit `80b5e12`, `ErdosProblems/782.lean`), with the bodies verbatim. Version 1 (PALOMAR-2026-12-09-000017, commit `6e3699a`) derived the negative answers from L. Alpöge's released `UniformBombieriLang.Statement`, taken as a hypothesis; this version has no hypothesis.
+Lean 4 proof of negative answers to both parts of Erdős Problem #782, with no hypothesis. `Erdos782.not_erdos_782_i` and `Erdos782.not_erdos_782_ii` are the negations of formal-conjectures `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii` (commit `80b5e12`, `ErdosProblems/782.lean`), with the bodies verbatim. Version 1 (PALOMAR-2026-12-09-000017, commit `ac8b5d3`) derived the negative answers from L. Alpöge's released `UniformBombieriLang.Statement`, taken as a hypothesis; this version has no hypothesis.
 
 **Statements.** (i) For no C > 0 do the squares contain quasi-progressions of diameter C of every length. (ii) The squares do not contain Hilbert cubes with nonzero generators of every dimension.
 
