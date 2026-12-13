@@ -1,38 +1,18 @@
 module
 
 public import Mathlib
-public import Alpoge.UniformBombieriLang
 
 /-!
-# Erdős Problem 782, parts (i) and (ii) (negative answers), from L. Alpöge's uniform Bombieri–Lang statement
+# Erdős Problem 782, parts (i) and (ii), negative answers
 
-L. Alpöge released Lean statements of results he announced, without their proofs, on 7 December 2026
-(https://alpo.ge/statements_only.tar.gz). Each theorem in this file proves an implication from one of
-those statements, `UniformBombieriLang.Statement`, to statements of formal-conjectures
-(https://github.com/google-deepmind/formal-conjectures, commit `599cfdf`). No theorem proves
-`UniformBombieriLang.Statement`: it is a hypothesis of each theorem.
-
-`UniformBombieriLang.Statement` is a uniform form of the Bombieri–Lang conjecture in three parts
-(`Uniform`, `Lang`, `Count`). The proofs use only `Count`: let `k` be algebraically closed of
-characteristic zero, `N ≤ σ`, `t ⊆ k` algebraically independent over `ℚ`, `K ⊆ k` a field of degree
-at most `σ` over `ℚ(t)`, and `X ⊆ k^N` the zero set of polynomials of total degree at most `σ`. If
-every point of `X`, over every extension field of `k`, generates a field of general type over `k`
-(`BirationalTypes.GeneralType`), then `X` has at most `ack 23 (σ + 1)` points with all coordinates
-in `K` (`ack` is the Ackermann function).
-
-`UniformBombieriLang.Statement` is imported, with the definitions it uses, from `Alpoge/UniformBombieriLang.lean`: his file
-`UniformBombieriLang.lean` (SHA-256 `67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4`) with the module header. The file is not part of this
-repository; `fetch-alpoge.sh` downloads it and checks the hash. The definitions and statements copied
-from formal-conjectures (`FormalConjectures/ErdosProblems/782.lean`) are verbatim; each theorem is named after its formal-conjectures
-statement, with the suffix `_of_statement`.
+The definitions `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube` are copied verbatim
+from formal-conjectures (https://github.com/google-deepmind/formal-conjectures, commit `80b5e12`,
+Apache-2.0), file `FormalConjectures/ErdosProblems/782.lean`. `Erdos782.not_erdos_782_i` and
+`Erdos782.not_erdos_782_ii` are the negations of `Erdos782.erdos_782.parts.i` and
+`Erdos782.erdos_782.parts.ii` there, with the bodies verbatim.
 -/
 
 @[expose] public section
-
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option maxSynthPendingDepth 3
-
 
 namespace Erdos782
 
@@ -51,22 +31,18 @@ def hilbertCube {d : ℕ} (a₀ : ℤ) (b : Fin d → ℤ) : Set ℤ :=
   {x | ∃ ε : Finset (Fin d), x = a₀ + ∑ i ∈ ε, b i}
 
 /-- Part (i) of Erdős Problem 782 has a negative answer: for no $C > 0$ do the squares contain
-quasi-progressions of diameter $C$ of every length.
-
-The conclusion is the negation of formal-conjectures `Erdos782.erdos_782.parts.i`, whose statement is copied verbatim; the hypothesis is
-`UniformBombieriLang.Statement`. -/
-theorem not_erdos_782.parts.i_of_statement (h : UniformBombieriLang.Statement) :
-    ¬ ∃ C : ℕ, 0 < C ∧ ∀ k : ℕ, ContainsQuasiProgression {n : ℕ | IsSquare n} C k :=
+quasi-progressions of diameter $C$ of every length. This is the negation of formal-conjectures
+`Erdos782.erdos_782.parts.i`. -/
+theorem not_erdos_782_i :
+    ¬ ∃ C : ℕ, 0 < C ∧ ∀ k : ℕ, ContainsQuasiProgression {n : ℕ | IsSquare n} C k := by
   sorry
 
 /-- Part (ii) of Erdős Problem 782 has a negative answer: the squares do not contain Hilbert cubes
-with nonzero generators of every dimension.
-
-The conclusion is the negation of formal-conjectures `Erdos782.erdos_782.parts.ii`, whose statement is copied verbatim; the hypothesis is
-`UniformBombieriLang.Statement`. -/
-theorem not_erdos_782.parts.ii_of_statement (h : UniformBombieriLang.Statement) :
+with nonzero generators of every dimension. This is the negation of formal-conjectures
+`Erdos782.erdos_782.parts.ii`. -/
+theorem not_erdos_782_ii :
     ¬ ∀ d : ℕ, ∃ (a : ℤ) (b : Fin d → ℤ),
-      (∀ i, b i ≠ 0) ∧ hilbertCube a b ⊆ {n : ℤ | IsSquare n} :=
+      (∀ i, b i ≠ 0) ∧ hilbertCube a b ⊆ {n : ℤ | IsSquare n} := by
   sorry
 
 end Erdos782

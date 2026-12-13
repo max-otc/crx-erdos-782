@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 782, parts (i) and (ii) (negative answers), from L. Alpöge's uniform Bombieri-Lang statement"
-  description: "A Lean 4 proof that the statement released by L. Alpöge on 7 December 2026 (UniformBombieriLang.Statement, a uniform form of the Bombieri-Lang conjecture announced without proof; only its Count part is used: a uniform bound for the points with coordinates in a field of bounded degree on a variety all of whose subvarieties are of general type) implies negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-progressions of diameter C of every length; (ii) the squares do not contain Hilbert cubes with nonzero generators of every dimension. Both parts reduce to a uniform bound on the integers x for which x + s_j is a square for four distinct shifts s_j, that is, on rational points of the curve {y_j² = x + s_j}; the Lean proof checks the general-type condition for this curve and applies the uniform bound. For part (ii) this is the observation of Cilleruelo and Granville (2007). Part (i) already has an unconditional negative answer (K. Kitamura, 2026), which this proof does not use. The results are conditional on the released statement."
+  name: "Erdős Problem 782, parts (i) and (ii), negative answers"
+  description: "A Lean 4 proof of negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-progressions of diameter C of every length; (ii) the squares do not contain Hilbert cubes with nonzero generators of every dimension. The Lean proof shows that one nonzero polynomial in ten variables over ℚ vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. The Combinatorial Nullstellensatz turns this into a bound B: for finite sets X, Y of integers with every x + y a square, X or Y has at most B elements. Both parts follow from this bound. The arithmetic input is the integer Jacobian bound of the openai/math Vojta development (commit 0a7d702), applied through Menu.bound_charge. Version 1 of this entry derived the negative answers from L. Alpöge's released uniform Bombieri-Lang statement, taken as a hypothesis; this version has no hypothesis. Part (i) already has an unconditional negative answer (K. Kitamura, 2026), which this proof does not use."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -13,24 +13,23 @@ classification:
     - "math.CO"
   msc2020:
     - "11B25"
-    - "11G30"
+    - "11J97"
 sources:
-  - title: "Lean statements of announced results (statements_only release), file UniformBombieriLang.lean"
+  - title: "openai/math, commit 0a7d702: the Vojta geometry development (OAI.NumberTheory.Vojta.Geometry)"
     authors:
-      - "Levent Alpöge"
-    type: "Lean statement file"
-    id: "https://alpo.ge/statements_only.tar.gz"
-    location: "UniformBombieriLang.lean, SHA-256 67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4, released 7 December 2026"
-    relationship: "other"
-    note: "The hypothesis of every compared theorem; Challenge.lean imports it from Alpoge/UniformBombieriLang.lean, which fetch-alpoge.sh downloads and checks against its SHA-256; this repository does not contain the file. Only its `Count` part is used. The proofs of the announced results have not been released."
+      - "OpenAI"
+    type: "formalization"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    relationship: "adapts"
+    note: "The rational Jacobian estimate: `Jacobian.integerJacobianBound` (Geometry/Jacobian/IntegerBound.lean) and `Menu.bound_charge` (Geometry/Boundary/TruncatedCosts.lean). Access.lean applies `Menu.bound_charge` to `Jacobian.integerJacobianBound` and reaches TruncatedCosts with `import all`. The Lean here builds the rational charts and the local costs at every place for 5 by 5 grids of square differences (Proof.md) and applies the bound with ε = 1/1000. The 521 files of the import closure are under OAI/, unchanged, with OAI/SHA256SUMS and OAI/LICENSE."
   - title: "Lattice points on circles, squares in arithmetic progressions and sumsets of squares"
     authors:
       - "J. Cilleruelo"
       - "A. Granville"
     type: "article"
     id: "Additive Combinatorics, CRM Proc. Lecture Notes 43 (2007), 241-262"
-    relationship: "adapts"
-    note: "Under the Bombieri-Lang conjecture, via Caporaso-Harris-Mazur, the squares contain no arbitrarily large Hilbert cubes; part (ii) here follows this observation."
+    relationship: "background"
+    note: "Under the Bombieri-Lang conjecture, via Caporaso-Harris-Mazur, the squares contain no arbitrarily large Hilbert cubes. Version 1 of this entry followed this observation. The Lean proof here does not use the conjecture."
   - title: "Erdős Problem 782 (i): quasi-progressions of squares have bounded length"
     authors:
       - "K. Kitamura"
@@ -38,16 +37,15 @@ sources:
     id: "https://github.com/KitaKen1/erdos782-square-quasiprogressions"
     location: "theorem erdos_782.parts.i_neg; November 2026"
     relationship: "other"
-    note: "An unconditional proof of the negative answer to part (i) (Gerver-Ramsey, then Faltings). It is prior work on the same statement; the proof here is conditional and does not use it."
-  - title: "Uniformity of rational points"
+    note: "An unconditional proof of the negative answer to part (i) (Gerver-Ramsey, then Faltings). It is prior work on the same statement; the proof here does not use it."
+  - title: "Lean statements of announced results (statements_only release), file UniformBombieriLang.lean"
     authors:
-      - "L. Caporaso"
-      - "J. Harris"
-      - "B. Mazur"
-    type: "article"
-    id: "J. Amer. Math. Soc. 10 (1997), 1-35"
-    relationship: "background"
-    note: "Under the Bombieri-Lang conjecture, the number of rational points on a curve of genus g at least 2 is bounded in terms of g and the field alone."
+      - "Levent Alpöge"
+    type: "Lean statement file"
+    id: "https://alpo.ge/statements_only.tar.gz"
+    location: "UniformBombieriLang.lean, SHA-256 67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4, released 7 December 2026"
+    relationship: "other"
+    note: "The hypothesis of version 1 of this entry. Version 2 does not use it."
   - title: "Erdős Problem 782"
     authors:
       - "Thomas F. Bloom"
@@ -56,22 +54,22 @@ sources:
     relationship: "background"
     note: "Source of the problem. A question of Brown, Erdős and Freedman, J. Combin. Theory Ser. A 53 (1990)."
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/782.lean"
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/782.lean"
     relationship: "other"
-    note: "formal-conjectures (commit 599cfdf): `Erdos782.erdos_782.parts.i`, `Erdos782.erdos_782.parts.ii`, with the definitions `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube`. The conclusions of the compared theorems are copied verbatim from these statements."
+    note: "formal-conjectures (commit 80b5e12): `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii`, with the definitions `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube`. The definitions are copied verbatim into Challenge.lean and Definitions.lean; the compared statements are the negations of the two parts, with the bodies verbatim."
   - id: "https://github.com/KitaKen1/erdos782-square-quasiprogressions"
     relationship: "independent"
     note: "K. Kitamura, Lean 4 (20 November 2026): the negation of part (i), unconditional. The Lean here was written without its code."
 status:
-  scope: "The negations of formal-conjectures erdos_782.parts.i and erdos_782.parts.ii, conditional on UniformBombieriLang.Statement. The released statement files in Alpoge/ end with `theorem statement : Statement := sorry` (their proofs are not released); the compared theorems do not use them, and no other sorry occurs."
-  sorry_count: 1
+  scope: "The negative answers to parts (i) and (ii) of Erdős Problem 782: the negations of formal-conjectures erdos_782.parts.i and erdos_782.parts.ii, with no hypothesis."
+  sorry_count: 0
   sorry_in_definitions: 0
   axioms:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "Erdos782.not_erdos_782.parts.i_of_statement"
+    - declaration: "Erdos782.not_erdos_782_i"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -79,7 +77,7 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator.json"
-    - declaration: "Erdos782.not_erdos_782.parts.ii_of_statement"
+    - declaration: "Erdos782.not_erdos_782_ii"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -92,12 +90,13 @@ automation:
     - method: "agent"
       models:
         - "claude-opus-5-5"
-      framework: "Claude Code"
-      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic) in a research process run by CRX."
-  notes: "No human mathematician has yet checked the proofs."
+        - "gpt-6.3-astra"
+      framework: "Claude Code and Codex"
+      tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; GPT models, OpenAI) in a research process run by CRX."
+  notes: "No human mathematician has yet checked the proofs. The arithmetic estimate is OpenAI's openai/math theorem."
 fidelity:
-  divergences: "None in the conclusions: they are the negations of the formal-conjectures statements, which are copied verbatim. The hypothesis is L. Alpöge's uniform Bombieri-Lang statement."
+  divergences: "`Erdos782.not_erdos_782_i` and `Erdos782.not_erdos_782_ii` are the negations of formal-conjectures `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii`, with the bodies verbatim and without their attributes; `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube` are copied verbatim. formal-conjectures states each part as a question; the theorems answer both in the negative."
 review:
   status: "agent-reviewed"
-  notes: "Lean build on Lean v4.37.0-rc1 with Mathlib 31ce06ea, axiom check of every compared theorem (propext, Classical.choice, Quot.sound), and a local Challenge/Solution comparison. The mathematics and the copied statements were checked by independent AI readers. Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: both compared theorems depend only on propext, Classical.choice and Quot.sound. A local check compared the type and value of every constant of Challenge.lean with the Solution side. An AI check compared the statements and the definitions with formal-conjectures 80b5e12. The files under OAI/ match openai/math commit 0a7d702 (OAI/SHA256SUMS). Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
 acknowledgements: "Research process run by CRX (https://crxfx.com)."
