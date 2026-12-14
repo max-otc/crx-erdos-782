@@ -53,11 +53,6 @@ sources:
     id: "https://www.erdosproblems.com/782"
     relationship: "background"
     note: "Source of the problem. A question of Brown, Erdős and Freedman, J. Combin. Theory Ser. A 53 (1990)."
-  - title: "Quasi-progressions and Hilbert cubes in a finite union of rational square classes"
-    type: "note"
-    id: "https://github.com/peilinliu66-dev/number-theory-notes/blob/550a62e60cbfd12c7ab0c0f00f410b7700b7febb/JSP-000642.md"
-    relationship: "independently-proves"
-    note: "GitHub user peilinliu66-dev, number-theory-notes commit 550a62e (12 December 2026): a written proof of negative answers to both parts of Erdős Problem 782, public before this Lean proof. Not used here."
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/782.lean"
     relationship: "other"
