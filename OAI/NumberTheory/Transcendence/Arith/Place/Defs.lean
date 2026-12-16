@@ -83,11 +83,11 @@ def f : ℕ := v.asIdeal.inertiaDeg ℤ
 def deg : ℕ := v.e * v.f
 
 lemma e_pos : 0 < v.e := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+  let : AddMonoid.FG (𝓞 K) := AddGroup.fg_iff_addMonoid_fg.mp inferInstance
   exact Ideal.ramificationIdx_pos ..
 
 lemma f_pos : 0 < v.f := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+  let : AddMonoid.FG (𝓞 K) := AddGroup.fg_iff_addMonoid_fg.mp inferInstance
   exact Ideal.inertiaDeg_pos ..
 
 lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
