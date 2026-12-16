@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
-  name: "Erdős Problem 782, parts (i) and (ii), negative answers"
-  description: "A Lean 4 proof of negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-progressions of diameter C of every length; (ii) the squares do not contain Hilbert cubes with nonzero generators of every dimension. The Lean proof shows that one nonzero polynomial in ten variables over ℚ vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. The Combinatorial Nullstellensatz turns this into a bound B: for finite sets X, Y of integers with every x + y a square, X or Y has at most B elements. Both parts follow from this bound. The arithmetic input is the integer Jacobian bound of the openai/math Vojta development (commit 0a7d702), applied through Menu.bound_charge. Version 1 of this entry derived the negative answers from L. Alpöge's released uniform Bombieri-Lang statement, taken as a hypothesis; this version has no hypothesis. Part (i) already has an unconditional negative answer (K. Kitamura, 2026), which this proof does not use."
+  name: "Erdős Problem 782, part (ii), negative answer"
+  description: "A Lean 4 proof of the negative answer to part (ii) of Erdős Problem 782 in its formal-conjectures form: the squares do not contain Hilbert cubes with nonzero generators of every dimension. The Lean proof shows that one nonzero polynomial in ten variables over ℚ vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. The Combinatorial Nullstellensatz turns this into a bound B: for finite sets X, Y of integers with every x + y a square, X or Y has at most B elements. The negative answer follows from this bound. The arithmetic input is the integer Jacobian bound of the openai/math Vojta development (commit 0a7d702), applied through Menu.bound_charge. Version 1 of this entry derived the negative answers to parts (i) and (ii) from L. Alpöge's released uniform Bombieri-Lang statement, taken as a hypothesis; this version has no hypothesis and covers part (ii). K. Kitamura proved the negative answer to part (i) first (2026); this entry does not claim part (i)."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -56,12 +56,12 @@ sources:
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/782.lean"
     relationship: "other"
-    note: "formal-conjectures (commit 80b5e12): `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii`, with the definitions `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube`. The definitions are copied verbatim into Challenge.lean and Definitions.lean; the compared statements are the negations of the two parts, with the bodies verbatim."
+    note: "formal-conjectures (commit 80b5e12): `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii`, with the definitions `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube`. The definitions are copied verbatim into Challenge.lean and Definitions.lean; the compared statement is the negation of part (ii), with the body verbatim."
   - id: "https://github.com/KitaKen1/erdos782-square-quasiprogressions"
     relationship: "independent"
     note: "K. Kitamura, Lean 4 (20 November 2026): the negation of part (i), unconditional. The Lean here was written without its code."
 status:
-  scope: "The negative answers to parts (i) and (ii) of Erdős Problem 782: the negations of formal-conjectures erdos_782.parts.i and erdos_782.parts.ii, with no hypothesis."
+  scope: "The negative answer to part (ii) of Erdős Problem 782: the negation of formal-conjectures erdos_782.parts.ii, with no hypothesis. The files also prove the negative answer to part (i), which this entry does not claim: K. Kitamura proved it first."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -69,14 +69,6 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
-    - declaration: "Erdos782.not_erdos_782_i"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Classical.choice"
-        - "Quot.sound"
-      comparator_config: "comparator.json"
     - declaration: "Erdos782.not_erdos_782_ii"
       file: "Solution.lean"
       sorry_count: 0
@@ -95,8 +87,8 @@ automation:
       tool_setup: "The proofs and the Lean development were written by AI systems (Claude models, Anthropic; GPT models, OpenAI) in a research process run by CRX."
   notes: "No human mathematician has yet checked the proofs. The arithmetic estimate is OpenAI's openai/math theorem."
 fidelity:
-  divergences: "`Erdos782.not_erdos_782_i` and `Erdos782.not_erdos_782_ii` are the negations of formal-conjectures `Erdos782.erdos_782.parts.i` and `Erdos782.erdos_782.parts.ii`, with the bodies verbatim and without their attributes; `Erdos782.ContainsQuasiProgression` and `Erdos782.hilbertCube` are copied verbatim. formal-conjectures states each part as a question; the theorems answer both in the negative."
+  divergences: "`Erdos782.not_erdos_782_ii` is the negation of formal-conjectures `Erdos782.erdos_782.parts.ii`, with the body verbatim and without its attributes; `Erdos782.hilbertCube` is copied verbatim. formal-conjectures states the part as a question; the theorem answers it in the negative. Challenge.lean also states `Erdos782.not_erdos_782_i` (part (i)), which comparator.json does not compare."
 review:
   status: "agent-reviewed"
-  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: both compared theorems depend only on propext, Classical.choice and Quot.sound. A local check compared the type and value of every constant of Challenge.lean with the Solution side. An AI check compared the statements and the definitions with formal-conjectures 80b5e12. The files under OAI/ match openai/math commit 0a7d702 (OAI/SHA256SUMS). Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
+  notes: "CRX Lean build on Lean v4.35.0-rc2, Mathlib 0653561, 12 Dec 2026: the compared theorem depends only on propext, Classical.choice and Quot.sound. A local check compared the type and value of every constant of Challenge.lean with the Solution side. An AI check compared the statements and the definitions with formal-conjectures 80b5e12. The files under OAI/ match openai/math commit 0a7d702 (OAI/SHA256SUMS). Palomar's Comparator check follows submission. No human referee has reviewed the proofs."
 acknowledgements: "Research process run by CRX (https://crxfx.com)."

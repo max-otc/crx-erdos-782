@@ -2,7 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos782.not_erdos_782_i",
     "Erdos782.not_erdos_782_ii"
   ],
   "permitted_axioms": [
