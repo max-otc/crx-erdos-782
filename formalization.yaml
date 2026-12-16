@@ -1,7 +1,7 @@
 version: "v0.4"
 project:
   name: "Erdős Problem 782, part (ii), negative answer"
-  description: "A Lean 4 proof of the negative answer to part (ii) of Erdős Problem 782 in its formal-conjectures form: the squares do not contain Hilbert cubes with nonzero generators of every dimension. The Lean proof shows that one nonzero polynomial in ten variables over ℚ vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. The Combinatorial Nullstellensatz turns this into a bound B: for finite sets X, Y of integers with every x + y a square, X or Y has at most B elements. The negative answer follows from this bound. The arithmetic input is the integer Jacobian bound of the openai/math Vojta development (commit 0a7d702), applied through Menu.bound_charge. Version 1 of this entry derived the negative answers to parts (i) and (ii) from L. Alpöge's released uniform Bombieri-Lang statement, taken as a hypothesis; this version has no hypothesis and covers part (ii). K. Kitamura proved the negative answer to part (i) first (2026); this entry does not claim part (i)."
+  description: "A Lean 4 proof of the negative answer to part (ii) of Erdős Problem 782 in its formal-conjectures form: the squares do not contain Hilbert cubes with nonzero generators of every dimension. The Lean proof shows that one nonzero polynomial in ten variables over ℚ vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. The Combinatorial Nullstellensatz turns this into a bound B: for finite sets X, Y of integers with every x + y a square, X or Y has at most B elements. The negative answer follows from this bound. The arithmetic input is the integer Jacobian bound of the openai/math Vojta development (commit 0a7d702), applied through Menu.bound_charge. Version 1 of this entry derived the negative answers to parts (i) and (ii) from L. Alpöge's released uniform Bombieri-Lang statement, taken as a hypothesis; this version has no hypothesis and covers part (ii). K. Kitamura's Lean proof of the negative answer to part (i) (20 November 2026) is prior work; this entry does not claim part (i)."
   authors:
     - "Max Guillabert"
   license: "Apache-2.0"
@@ -61,7 +61,7 @@ related_formalizations:
     relationship: "independent"
     note: "K. Kitamura, Lean 4 (20 November 2026): the negation of part (i), unconditional. The Lean here was written without its code."
 status:
-  scope: "The negative answer to part (ii) of Erdős Problem 782: the negation of formal-conjectures erdos_782.parts.ii, with no hypothesis. The files also prove the negative answer to part (i), which this entry does not claim: K. Kitamura proved it first."
+  scope: "The negative answer to part (ii) of Erdős Problem 782: the negation of formal-conjectures erdos_782.parts.ii, with no hypothesis. The files also prove the negative answer to part (i), which this entry does not claim: K. Kitamura's Lean proof of 20 November 2026 is prior work on it."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

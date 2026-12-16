@@ -4,7 +4,7 @@ Lean 4 proof of the negative answer to part (ii) of Erdős Problem #782, with no
 
 **Statement.** (ii) The squares do not contain Hilbert cubes with nonzero generators of every dimension.
 
-**Not claimed.** The files also prove `Erdos782.not_erdos_782_i`, the negative answer to part (i): for no C > 0 do the squares contain quasi-progressions of diameter C of every length. K. Kitamura proved part (i) first in Lean (`KitaKen1/erdos782-square-quasiprogressions`, November 2026, not used here). `comparator.json` compares part (ii) only.
+**Not claimed.** The files also prove `Erdos782.not_erdos_782_i`, the negative answer to part (i): for no C > 0 do the squares contain quasi-progressions of diameter C of every length. K. Kitamura's Lean proof of part (i) (`KitaKen1/erdos782-square-quasiprogressions`, 20 November 2026) is prior work and is not used here. `comparator.json` compares part (ii) only.
 
 **Proof.** `GridChart.obstruction` shows that one nonzero rational polynomial in ten variables vanishes on every 5 by 5 grid of rationals whose mixed differences are squares. `Erdos885.grid_bound` turns this, by the Combinatorial Nullstellensatz, into a bound B: for finite sets X, Y of integers with every x + y a square, X or Y has at most B elements. `no_cubes` derives the negative answer to part (ii) from this bound; `no_progressions` derives part (i). `Proof.md` gives the argument.
 
